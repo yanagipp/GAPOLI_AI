@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "GAPOLI AI",
+  "version": "1.0.0",
+  "description": "店長の一言を分析して本命・対抗・穴を表示",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GAPOLI AI"
+  }
+}

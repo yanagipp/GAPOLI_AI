@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAPOLI AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+      width: 360px;
+      padding: 16px;
+      background: #f8f9fb;
+      color: #1a1a2e;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #16213e;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 10px;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      resize: vertical;
+      background: #fff;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    button:active {
+      background: #3730a3;
+    }
+
+    #results {
+      margin-top: 16px;
+      display: none;
+    }
+
+    #results.visible {
+      display: block;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .result-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .mark {
+      font-size: 1rem;
+      font-weight: 700;
+      min-width: 48px;
+      flex-shrink: 0;
+    }
+
+    .mark.honmei { color: #dc2626; }
+    .mark.taikou  { color: #2563eb; }
+    .mark.ana     { color: #16a34a; }
+
+    .value {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .value.multiline {
+      white-space: pre-wrap;
+    }
+
+    .empty-msg {
+      margin-top: 8px;
+      font-size: 0.8125rem;
+      color: #b45309;
+    }
+
+    .load-error {
+      margin-top: 8px;
+      padding: 10px 12px;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>GAPOLI AI</h1>
+
+  <label for="input">店長の一言</label>
+  <textarea
+    id="input"
+    placeholder="店長の一言をここに貼り付けてください..."
+  ></textarea>
+
+  <button id="analyzeBtn" type="button">Analyze</button>
+
+  <p id="loadError" class="load-error" hidden></p>
+
+  <div id="results">
+    <div class="result-item">
+      <span class="mark honmei">◎本命</span>
+      <div class="value multiline" id="honmei">—</div>
+    </div>
+    <div class="result-item">
+      <span class="mark taikou">○対抗</span>
+      <div class="value multiline" id="taikou">—</div>
+    </div>
+    <div class="result-item">
+      <span class="mark ana">▲穴</span>
+      <div class="value multiline" id="ana">—</div>
+    </div>
+  </div>
+
+  <p id="emptyMsg" class="empty-msg" hidden></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

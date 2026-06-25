@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "meta": {
+    "description": "GAPOLI AI 世界観辞書。worldViews にオブジェクトを追加するだけで世界観を拡張できます。",
+    "schema": {
+      "worldView": {
+        "id": "一意のID（必須）",
+        "name": "表示名（必須）",
+        "description": "世界観の説明（管理用）",
+        "keywords": "一致判定用キーワード配列",
+        "machineCandidates": "候補機種名配列"
+      }
+    }
+  },
+  "worldViews": [
+    {
+      "id": "okinawa",
+      "name": "沖縄世界観",
+      "description": "沖縄・離島・海外旅行を連想させる言葉",
+      "keywords": ["飛行機", "海外", "島"],
+      "machineCandidates": [
+        "沖ドキ!パラダイス",
+        "スーパー海物語IN沖縄",
+        "ハナハナホウオウ-30"
+      ]
+    },
+    {
+      "id": "hokuto",
+      "name": "北斗世界観",
+      "description": "北斗の拳シリーズを連想させる言葉",
+      "keywords": ["拳", "世紀末", "救世主"],
+      "machineCandidates": [
+        "北斗の拳",
+        "北斗の拳 転生の章2",
+        "北斗無双"
+      ]
+    },
+    {
+      "id": "golden-kamuy",
+      "name": "ゴールデンカムイ世界観",
+      "description": "ゴールデンカムイを連想させる言葉",
+      "keywords": ["銃", "北海道", "アイヌ"],
+      "machineCandidates": [
+        "ゴールデンカムイ",
+        "ゴールデンカムイ 極",
+        "ゴールデンカムイ 〜北海道とアイヌの絆〜"
+      ]
+    }
+  ]
+}
